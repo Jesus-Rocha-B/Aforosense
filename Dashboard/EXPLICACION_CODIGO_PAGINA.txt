@@ -1,0 +1,160 @@
+================================================================================
+           AFOROSENSE - EXPLICACIÓN DE LA LÓGICA DEL CÓDIGO DE LA PÁGINA
+================================================================================
+
+Este documento explica de forma clara y sencilla cómo funciona el código de la 
+página web (index.html) y su servidor (server.js), cómo se conecta con el Arduino 
+y cómo hace para que todo se vea en vivo en la laptop y en los celulares.
+
+--------------------------------------------------------------------------------
+1. LA IDEA GENERAL EN 3 PASOS
+--------------------------------------------------------------------------------
+Todo el funcionamiento de la página se resume en un camino de 3 pasos:
+
+Paso 1 (Arduino a Laptop por USB):
+El Arduino cuenta las personas con los sensores y manda un mensaje de texto por el 
+cable USB unas 8 veces por segundo.
+Ejemplo del mensaje: "4,15,11,35,120"
+(4 personas dentro, 15 entradas hoy, 11 salidas hoy, 35cm en puerta 1, 120cm en puerta 2).
+El firmware actual agrega al final el umbral de cada sensor ("...,55,52"), que se
+calcula solo al encender midiendo la puerta vacía (calibración automática).
+
+Paso 2 (La Laptop lee el USB sin programas extra):
+La página web abierta en Google Chrome en la laptop usa una función moderna llamada 
+"Web Serial API". Al presionar el botón "Conectar", el navegador abre el cable USB, 
+lee esos números, los separa y actualiza inmediatamente las tarjetas y las gráficas.
+
+Paso 3 (La Laptop le avisa a los celulares por Wi-Fi):
+La laptop le manda esos números a un servidor pequeño en Node.js (server.js). 
+El servidor actúa como una antena de radio local: cualquier celular conectado al 
+mismo Wi-Fi de la tienda recibe los números al instante mediante una conexión viva 
+(Server-Sent Events) sin tener que recargar la pantalla.
+
+--------------------------------------------------------------------------------
+2. CÓMO ESTÁ ORGANIZADO EL CÓDIGO DE LA PÁGINA (index.html)
+--------------------------------------------------------------------------------
+
+A. DISEÑO INTELIGENTE PARA PC Y CELULAR (CSS Responsivo)
+El mismo archivo index.html detecta el tamaño de la pantalla donde se abre:
+- En la PC / Laptop (Pantalla ancha):
+  Muestra todo en una sola pantalla panorámica: los 4 contadores arriba, el gráfico 
+  en el centro, el estado de las dos puertas a la derecha y el botón de conectar. 
+  Así el cajero tiene todo a la vista de un solo vistazo sin cambiar de pestañas.
+- En el Celular (Pantalla vertical y angosta):
+  Como la pantalla es pequeña, no amontona todo. Lo divide en 5 pestañas en la parte 
+  inferior (Aforo, Historial, Alertas, Dispositivo y Ajustes) y guarda las opciones 
+  secundarias dentro de un menú de hamburguesa arriba a la derecha.
+
+B. LÓGICA DE CONEXIÓN CON EL ARDUINO (Web Serial API)
+En JavaScript, la función encargada es "conectarSerial()":
+1. Ejecuta: navigator.serial.requestPort() -> Abre la ventanita para que el usuario 
+   elija el puerto COM de su Arduino Nano.
+2. Abre la comunicación a 9600 baudios (la misma velocidad del código de Arduino).
+3. Usa un "lector de texto" (TextDecoderStream) para leer línea por línea.
+4. Cada vez que llega una línea con comas, usa:
+   let datos = linea.split(',');
+   - datos[0] = Personas dentro
+   - datos[1] = Total de entradas
+   - datos[2] = Total de salidas
+   - datos[3] = Distancia sensor entrada
+   - datos[4] = Distancia sensor salida
+5. Actualiza los textos en el HTML: cambia el número grande de aforo, actualiza 
+   los porcentajes y prende el semáforo en verde, ámbar o rojo según la capacidad.
+
+C. CÓMO SE DIBUJA EL GRÁFICO EN TIEMPO REAL
+En lugar de depender de librerías pesadas de internet, la página tiene un lienzo 
+(Canvas) que guarda los últimos puntos de aforo segundo a segundo. 
+Cada vez que llega un nuevo dato, dibuja una curva suave que sube cuando entra 
+alguien y baja cuando sale, comparándola contra una línea roja punteada que marca 
+el límite máximo de la tienda.
+
+D. CÓMO FUNCIONA EL CÓDIGO QR (qrcode.min.js)
+En la barra superior hay un botón con forma de celular. Al presionarlo:
+1. La página le pregunta al servidor: "¿Cuál es la IP de esta laptop en el Wi-Fi?".
+2. El servidor responde, por ejemplo: "http://192.168.0.16:3001" (o la versión 
+   segura "https://192.168.0.16:3444", necesaria para las notificaciones).
+3. La librería qrcode.js convierte ese texto en una imagen de código QR.
+4. Cualquier trabajador o vigilante apunta la cámara de su celular al QR y entra 
+   directo sin tener que escribir números raros ni direcciones IP.
+
+E. CÓMO FUNCIONA EL MODO OSCURO / MODO CLARO
+Arriba hay un botón con un sol o una luna:
+- Al presionarlo, el código agrega o quita la clase "dark" en el cuerpo de la página.
+- El diseño cambia automáticamente entre fondos blancos (#ffffff) o fondos oscuros 
+  (#0f172a), pensando en evitar el cansancio visual del personal en turnos de noche.
+- La preferencia se guarda en "localStorage", para que si cierras la página y la 
+  vuelves a abrir, recuerde cómo la dejaste.
+
+F. DESCARGA DEL REPORTE EN EXCEL (ExcelJS)
+Al hacer clic en "Descargar reporte Excel":
+1. El código toma el historial de movimientos guardado durante el día (hora exacta, 
+   si fue entrada o salida, y cuánta gente quedó dentro).
+2. La librería ExcelJS crea un libro con varias hojas y una imagen del gráfico.
+3. Se descarga automáticamente al computador, por ejemplo:
+   "Reporte_La_Tienda_De_Chabela_2026-11-15.xlsx", para que el dueño archive el día.
+
+G. INICIO DE SESIÓN
+La página pide correo y contraseña antes de mostrar los datos:
+1. La página envía el correo y la contraseña al servidor (ruta "/api/login").
+2. El servidor compara la contraseña con la que tiene guardada en "acceso.json". 
+   Ahí no está la contraseña en texto, sino un resumen cifrado (hash scrypt), así 
+   que aunque alguien abra el archivo no puede leerla.
+3. Si es correcta, el servidor entrega un "token": una llave firmada que vale 12 
+   horas. La página la guarda mientras la pestaña esté abierta y la presenta en 
+   cada pedido. Si la llave venció, la página vuelve a pedir el inicio de sesión.
+4. Tras 5 intentos fallidos desde un mismo equipo, se bloquea 1 minuto.
+Para cambiar la contraseña, en la carpeta del proyecto:
+   node server.js --clave tiendachabela@aforosense.com NuevaClave
+(Al cambiarla se cierran todas las sesiones abiertas.)
+
+H. AVISO DE SENSOR DESCONECTADO
+- La laptop detecta si se desconecta el cable USB o si el Arduino deja de mandar 
+  datos por más de 5 segundos, y avisa a los celulares al instante.
+- Si la laptop deja de comunicarse con el servidor por más de 8 segundos (cerró la 
+  página o se fue el Wi-Fi), el servidor marca el sensor como desconectado.
+- Los celulares muestran "Sensor desconectado · último dato HH:MM" o "Sin conexión 
+  con la laptop" y conservan los últimos números.
+
+--------------------------------------------------------------------------------
+3. CÓMO FUNCIONA EL SERVIDOR (server.js)
+--------------------------------------------------------------------------------
+El archivo server.js es un servidor ligero escrito en Node.js que corre en segundo 
+plano en la computadora:
+
+1. Detecta la red Wi-Fi:
+   Revisa las tarjetas de red de la laptop y encuentra la dirección IP local de la 
+   tienda (ejemplo: 192.168.0.16) para que los celulares sepan a dónde conectarse.
+
+2. Servir los archivos:
+   Cuando el celular entra a esa IP, el servidor le envía el archivo index.html, 
+   los estilos y las imágenes.
+
+3. Canal Server-Sent Events (SSE):
+   Crea una ruta llamada "/api/stream". Cuando un celular inicia sesión, se queda 
+   "escuchando" este canal. Cuando la laptop detecta por USB que entró una persona, 
+   le avisa a server.js (ruta "/api/sync") y este retransmite el nuevo aforo a 
+   todos los teléfonos en menos de 0.05 segundos.
+
+4. Seguridad:
+   - Solo entran al canal en vivo quienes iniciaron sesión.
+   - Solo la propia laptop (con sesión iniciada) puede enviar datos a "/api/sync". 
+     Un celular u otro equipo del Wi-Fi no puede mandar conteos falsos.
+   - Solo se entregan los archivos de la página (index.html, imágenes, etc.); nunca 
+     server.js, acceso.json ni los certificados.
+
+5. Puertos:
+   - 3001 (HTTP): la laptop en http://localhost:3001 y los celulares.
+   - 3444 (HTTPS): los celulares que quieran recibir notificaciones.
+
+--------------------------------------------------------------------------------
+4. RESUMEN CORTO PARA EXPOSICIÓN O EXAMEN
+--------------------------------------------------------------------------------
+"La lógica de la página consiste en que la laptop se conecta directamente al 
+Arduino por el cable USB mediante Web Serial API para leer el conteo en tiempo 
+real. Con esos datos actualiza los contadores, el gráfico y el estado de las 
+puertas en una sola pantalla diseñada para PC. Al mismo tiempo, un servidor local 
+en Node.js transmite esos mismos datos por el Wi-Fi de la tienda a los celulares 
+mediante Server-Sent Events, adaptando la vista a un formato móvil con menú de 
+hamburguesa y pestañas, y permitiendo que cualquiera se conecte escaneando un 
+código QR sin instalar nada. Para ver los datos hay que iniciar sesión, y solo
+la laptop conectada al sensor puede enviar conteos al servidor."

@@ -1,0 +1,547 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="100%" height="100%" style="background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Filtros de sombra estilo Tinkercad -->
+    <filter id="wireShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+    <filter id="compShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.25" />
+    </filter>
+
+    <!-- Gradiente PCB Shield Azul -->
+    <linearGradient id="shieldPcb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077c8" />
+      <stop offset="100%" stop-color="#005691" />
+    </linearGradient>
+
+    <!-- Gradiente Nano Teal -->
+    <linearGradient id="nanoPcb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00979d" />
+      <stop offset="100%" stop-color="#00686c" />
+    </linearGradient>
+
+    <!-- Gradiente HC-SR04 Azul -->
+    <linearGradient id="sensorPcb" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Gradiente Cilindros de Aluminio (Emisor / Receptor) -->
+    <radialGradient id="aluCylinder" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#cbd5e1" />
+      <stop offset="90%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#475569" />
+    </radialGradient>
+
+    <!-- Gradiente LED Verde -->
+    <radialGradient id="ledGreen" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="40%" stop-color="#22c55e" />
+      <stop offset="85%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#14532d" />
+    </radialGradient>
+
+    <!-- Gradiente LED Azul -->
+    <radialGradient id="ledBlue" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#93c5fd" />
+      <stop offset="40%" stop-color="#3b82f6" />
+      <stop offset="85%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </radialGradient>
+
+    <!-- Resistencia cuerpo -->
+    <linearGradient id="resistorBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="50%" stop-color="#ffedd5" />
+      <stop offset="100%" stop-color="#fdba74" />
+    </linearGradient>
+
+    <!-- Pines Amarillos del Shield -->
+    <linearGradient id="yellowHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15" />
+      <stop offset="50%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+
+    <!-- Rejilla de trabajo estilo Tinkercad -->
+    <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#cbd5e1" />
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#gridPattern)" />
+
+  <!-- ============================================================== -->
+  <!-- TÍTULO DEL DIAGRAMA CON BADGE (SIN TRASLAPE DE TEXTO)          -->
+  <!-- ============================================================== -->
+  <g transform="translate(40, 25)">
+    <rect x="0" y="0" width="470" height="46" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="18" y="29" font-size="15" font-weight="700" fill="#0f172a">AforoSense · Diagrama de Conexiones Físicas</text>
+    <rect x="350" y="10" width="106" height="26" rx="13" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1" />
+    <text x="403" y="27" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">Nano I/O Shield</text>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 1. PLACA BASE: SHIELD DE EXPANSIÓN ARDUINO NANO               -->
+  <!-- Posición absoluta: translate(60, 95)                           -->
+  <!-- ============================================================== -->
+  <g id="shieldBoard" transform="translate(60, 95)" filter="url(#compShadow)">
+    <!-- PCB del Shield -->
+    <rect x="0" y="0" width="370" height="520" rx="20" fill="url(#shieldPcb)" stroke="#004f85" stroke-width="2" />
+    
+    <!-- Huecos de tornillos de fijación -->
+    <circle cx="16" cy="16" r="6" fill="#e2e8f0" stroke="#004f85" stroke-width="2" />
+    <circle cx="354" cy="16" r="6" fill="#e2e8f0" stroke="#004f85" stroke-width="2" />
+    <circle cx="16" cy="504" r="6" fill="#e2e8f0" stroke="#004f85" stroke-width="2" />
+    <circle cx="354" cy="504" r="6" fill="#e2e8f0" stroke="#004f85" stroke-width="2" />
+
+    <!-- Jack de Alimentación DC externo (bien alineado en el PCB) -->
+    <rect x="250" y="10" width="75" height="48" rx="4" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="265" y="4" width="45" height="8" fill="#334155" />
+    <circle cx="287" cy="34" r="9" fill="#000000" />
+    <circle cx="287" cy="34" r="3.5" fill="#cbd5e1" />
+
+    <!-- Botón de Reset del Shield (rojo) -->
+    <rect x="195" y="18" width="24" height="24" rx="3" fill="#cbd5e1" stroke="#94a3b8" />
+    <circle cx="207" cy="30" r="7" fill="#ef4444" />
+
+    <!-- Silkscreen textos en el Shield -->
+    <text x="24" y="40" font-size="12" font-weight="800" fill="#ffffff" letter-spacing="0.5">NANO SHIELD V1.0</text>
+    <text x="24" y="56" font-size="10" font-weight="600" fill="#93c5fd">EXPANSION BOARD</text>
+
+    <!-- ZÓCALO CENTRAL HEMBRA (Donde se enchufa el Arduino Nano) -->
+    <rect x="135" y="80" width="22" height="340" rx="3" fill="#090d16" />
+    <rect x="215" y="80" width="22" height="340" rx="3" fill="#090d16" />
+
+    <!-- ================= ARDUINO NANO MONTADO ================= -->
+    <g id="arduinoNanoMounted" transform="translate(142, 90)">
+      <!-- PCB del Nano -->
+      <rect x="0" y="0" width="88" height="320" rx="6" fill="url(#nanoPcb)" stroke="#004d50" stroke-width="1.5" />
+      <!-- Puerto Mini-USB / Tipo-C del Nano -->
+      <rect x="22" y="-14" width="44" height="24" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1" />
+      <rect x="28" y="-10" width="32" height="14" rx="2" fill="#334155" />
+      <!-- Chip principal ATmega328P -->
+      <rect x="24" y="130" width="40" height="40" rx="2" fill="#1e293b" transform="rotate(45 44 150)" stroke="#334155" />
+      <!-- Botón de Reset del Nano -->
+      <rect x="34" y="60" width="20" height="16" rx="2" fill="#cbd5e1" />
+      <circle cx="44" cy="68" r="4" fill="#f87171" />
+      <!-- Textos silkscreen del Nano -->
+      <text x="44" y="240" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">ARDUINO</text>
+      <text x="44" y="255" font-size="10" font-weight="700" fill="#67e8f9" text-anchor="middle">NANO</text>
+      <!-- LEDs integrados PWR / TX / RX -->
+      <circle cx="26" cy="100" r="2.5" fill="#22c55e" />
+      <circle cx="26" cy="110" r="2.5" fill="#facc15" />
+      <circle cx="26" cy="120" r="2.5" fill="#facc15" />
+    </g>
+
+    <!-- ================= PINES AMARILLOS DE EXPANSIÓN ================= -->
+    <!-- Columna Izquierda: Pines Analógicos A0-A7 -->
+    <g transform="translate(65, 120)">
+      <text x="-38" y="6" font-size="10" font-weight="800" fill="#facc15">G</text>
+      <text x="-24" y="6" font-size="10" font-weight="800" fill="#ef4444">V</text>
+      <text x="-10" y="6" font-size="10" font-weight="800" fill="#ffffff">S</text>
+      <g id="analogHeaders">
+        <rect x="-42" y="15" width="48" height="225" rx="3" fill="#eab308" opacity="0.9" />
+        <text x="-58" y="32" font-size="9" font-weight="700" fill="#ffffff">A0</text>
+        <text x="-58" y="60" font-size="9" font-weight="700" fill="#ffffff">A1</text>
+        <text x="-58" y="88" font-size="9" font-weight="700" fill="#ffffff">A2</text>
+        <text x="-58" y="116" font-size="9" font-weight="700" fill="#ffffff">A3</text>
+        <text x="-58" y="144" font-size="9" font-weight="700" fill="#ffffff">A4</text>
+        <text x="-58" y="172" font-size="9" font-weight="700" fill="#ffffff">A5</text>
+        <text x="-58" y="200" font-size="9" font-weight="700" fill="#ffffff">A6</text>
+        <text x="-58" y="228" font-size="9" font-weight="700" fill="#ffffff">A7</text>
+      </g>
+    </g>
+
+    <!-- Columna Derecha: PINES DIGITALES D0 A D13 -->
+    <!-- Base local: translate(250, 85). Global Base: X=310, Y=180 -->
+    <g id="digitalShieldHeaders" transform="translate(250, 85)">
+      <!-- Cabecera de columnas S - V - G -->
+      <text x="16" y="10" font-size="11" font-weight="800" fill="#38bdf8" text-anchor="middle">S</text>
+      <text x="42" y="10" font-size="11" font-weight="800" fill="#ef4444" text-anchor="middle">V</text>
+      <text x="68" y="10" font-size="11" font-weight="800" fill="#cbd5e1" text-anchor="middle">G</text>
+
+      <text x="16" y="24" font-size="8" font-weight="700" fill="#94a3b8" text-anchor="middle">SEÑAL</text>
+      <text x="42" y="24" font-size="8" font-weight="700" fill="#f87171" text-anchor="middle">+5V</text>
+      <text x="68" y="24" font-size="8" font-weight="700" fill="#cbd5e1" text-anchor="middle">GND</text>
+
+      <!-- Bloque plástico amarillo triple -->
+      <rect x="4" y="28" width="76" height="375" rx="4" fill="url(#yellowHeader)" stroke="#a16207" stroke-width="1" />
+
+      <!-- Fila D0 (RX): y=38 -->
+      <g transform="translate(0, 38)" opacity="0.6">
+        <text x="-26" y="4" font-size="9" fill="#ffffff">RX</text>
+        <circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+      <!-- Fila D1 (TX): y=64 -->
+      <g transform="translate(0, 64)" opacity="0.6">
+        <text x="-26" y="4" font-size="9" fill="#ffffff">TX</text>
+        <circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+
+      <!-- Fila D2: ECHO Entrada (y=90) -> GLOBAL Y = 180 + 90 = 270 -->
+      <g transform="translate(0, 90)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D2</text>
+        <!-- Pin S (D2) -->
+        <circle id="pin_D2_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <!-- Pin V (+5V) libre -->
+        <circle cx="42" cy="0" r="4" fill="#cbd5e1" />
+        <!-- Pin G (GND) libre -->
+        <circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+
+      <!-- Fila D3: TRIG Entrada + 5V + GND (y=116) -> GLOBAL Y = 180 + 116 = 296 -->
+      <g transform="translate(0, 116)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D3</text>
+        <circle id="pin_D3_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <circle id="pin_D3_V" cx="42" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="42" cy="0" r="2" fill="#0f172a" />
+        <circle id="pin_D3_G" cx="68" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="68" cy="0" r="2" fill="#0f172a" />
+      </g>
+
+      <!-- Fila D4: ECHO Salida (y=142) -> GLOBAL Y = 180 + 142 = 322 -->
+      <g transform="translate(0, 142)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D4</text>
+        <circle id="pin_D4_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <circle cx="42" cy="0" r="4" fill="#cbd5e1" />
+        <circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+
+      <!-- Fila D5: TRIG Salida + 5V + GND (y=168) -> GLOBAL Y = 180 + 168 = 348 -->
+      <g transform="translate(0, 168)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D5</text>
+        <circle id="pin_D5_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <circle id="pin_D5_V" cx="42" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="42" cy="0" r="2" fill="#0f172a" />
+        <circle id="pin_D5_G" cx="68" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="68" cy="0" r="2" fill="#0f172a" />
+      </g>
+
+      <!-- Filas D6, D7 (libres) -->
+      <g transform="translate(0, 194)" opacity="0.5">
+        <text x="-26" y="4" font-size="10" fill="#ffffff">D6</text>
+        <circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+      <g transform="translate(0, 220)" opacity="0.5">
+        <text x="-26" y="4" font-size="10" fill="#ffffff">D7</text>
+        <circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" />
+      </g>
+
+      <!-- Fila D8: LED Entrada (y=246) -> GLOBAL Y = 180 + 246 = 426 -->
+      <g transform="translate(0, 246)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D8</text>
+        <circle id="pin_D8_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <circle cx="42" cy="0" r="4" fill="#cbd5e1" />
+        <circle id="pin_D8_G" cx="68" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="68" cy="0" r="2" fill="#0f172a" />
+      </g>
+
+      <!-- Fila D9: LED Salida (y=272) -> GLOBAL Y = 180 + 272 = 452 -->
+      <g transform="translate(0, 272)">
+        <text x="-26" y="4" font-size="11" font-weight="800" fill="#ffffff">D9</text>
+        <circle id="pin_D9_S" cx="16" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="16" cy="0" r="2" fill="#0f172a" />
+        <circle cx="42" cy="0" r="4" fill="#cbd5e1" />
+        <circle id="pin_D9_G" cx="68" cy="0" r="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+        <circle cx="68" cy="0" r="2" fill="#0f172a" />
+      </g>
+
+      <!-- Filas D10 a D13 (libres) -->
+      <g transform="translate(0, 298)" opacity="0.5"><text x="-30" y="4" font-size="10" fill="#ffffff">D10</text><circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" /></g>
+      <g transform="translate(0, 324)" opacity="0.5"><text x="-30" y="4" font-size="10" fill="#ffffff">D11</text><circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" /></g>
+      <g transform="translate(0, 350)" opacity="0.5"><text x="-30" y="4" font-size="10" fill="#ffffff">D12</text><circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" /></g>
+      <g transform="translate(0, 376)" opacity="0.5"><text x="-30" y="4" font-size="10" fill="#ffffff">D13</text><circle cx="16" cy="0" r="4" fill="#cbd5e1" /><circle cx="42" cy="0" r="4" fill="#cbd5e1" /><circle cx="68" cy="0" r="4" fill="#cbd5e1" /></g>
+    </g>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 2. SENSOR ULTRASÓNICO 1 (PUERTA 1: ENTRADA)                     -->
+  <!-- Posición absoluta: translate(750, 60)                          -->
+  <!-- Terminales: VCC (863, 213), TRIG (891, 213),                   -->
+  <!--            ECHO (919, 213), GND (947, 213)                    -->
+  <!-- ============================================================== -->
+  <g id="sensorEntrada" transform="translate(750, 60)" filter="url(#compShadow)">
+    <rect x="0" y="0" width="310" height="135" rx="10" fill="url(#sensorPcb)" stroke="#0369a1" stroke-width="2" />
+    <text x="155" y="24" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SENSOR ENTRADA (PUERTA 1)</text>
+    <text x="155" y="38" font-size="10" font-weight="600" fill="#bae6fd" text-anchor="middle">HC-SR04 ULTRASONIC</text>
+
+    <!-- Transductor T -->
+    <g transform="translate(75, 78)">
+      <circle cx="0" cy="0" r="40" fill="url(#aluCylinder)" stroke="#475569" stroke-width="2" />
+      <circle cx="0" cy="0" r="32" fill="#334155" opacity="0.85" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="0" y="4" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">T</text>
+    </g>
+
+    <!-- Transductor R -->
+    <g transform="translate(235, 78)">
+      <circle cx="0" cy="0" r="40" fill="url(#aluCylinder)" stroke="#475569" stroke-width="2" />
+      <circle cx="0" cy="0" r="32" fill="#334155" opacity="0.85" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="0" y="4" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">R</text>
+    </g>
+
+    <rect x="138" y="68" width="34" height="18" rx="7" fill="#cbd5e1" stroke="#64748b" />
+
+    <!-- 4 Pines de conexión -->
+    <g transform="translate(105, 135)">
+      <!-- VCC (x=8 -> Global 863) -->
+      <rect x="0" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="8" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="8" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">VCC</text>
+
+      <!-- TRIG (x=36 -> Global 891) -->
+      <rect x="28" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="36" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="36" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">TRIG</text>
+
+      <!-- ECHO (x=64 -> Global 919) -->
+      <rect x="56" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="64" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="64" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">ECHO</text>
+
+      <!-- GND (x=92 -> Global 947) -->
+      <rect x="84" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="92" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="92" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+    </g>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 3. SENSOR ULTRASÓNICO 2 (PUERTA 2: SALIDA)                      -->
+  <!-- Posición absoluta: translate(750, 260)                         -->
+  <!-- Terminales: VCC (863, 413), TRIG (891, 413),                   -->
+  <!--            ECHO (919, 413), GND (947, 413)                    -->
+  <!-- ============================================================== -->
+  <g id="sensorSalida" transform="translate(750, 260)" filter="url(#compShadow)">
+    <rect x="0" y="0" width="310" height="135" rx="10" fill="url(#sensorPcb)" stroke="#0369a1" stroke-width="2" />
+    <text x="155" y="24" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">SENSOR SALIDA (PUERTA 2)</text>
+    <text x="155" y="38" font-size="10" font-weight="600" fill="#bae6fd" text-anchor="middle">HC-SR04 ULTRASONIC</text>
+
+    <!-- Transductor T -->
+    <g transform="translate(75, 78)">
+      <circle cx="0" cy="0" r="40" fill="url(#aluCylinder)" stroke="#475569" stroke-width="2" />
+      <circle cx="0" cy="0" r="32" fill="#334155" opacity="0.85" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="0" y="4" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">T</text>
+    </g>
+
+    <!-- Transductor R -->
+    <g transform="translate(235, 78)">
+      <circle cx="0" cy="0" r="40" fill="url(#aluCylinder)" stroke="#475569" stroke-width="2" />
+      <circle cx="0" cy="0" r="32" fill="#334155" opacity="0.85" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" />
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+      <text x="0" y="4" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">R</text>
+    </g>
+
+    <rect x="138" y="68" width="34" height="18" rx="7" fill="#cbd5e1" stroke="#64748b" />
+
+    <!-- 4 Pines de conexión -->
+    <g transform="translate(105, 135)">
+      <rect x="0" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="8" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="8" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">VCC</text>
+
+      <rect x="28" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="36" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="36" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">TRIG</text>
+
+      <rect x="56" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="64" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="64" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">ECHO</text>
+
+      <rect x="84" y="0" width="16" height="18" rx="2" fill="#0f172a" />
+      <circle cx="92" cy="18" r="4" fill="#cbd5e1" stroke="#000000" />
+      <text x="92" y="-4" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">GND</text>
+    </g>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 4. FOCOS LED INDICADORES CON RESISTENCIAS 220 Ω                 -->
+  <!-- Posición absoluta: translate(750, 475)                         -->
+  <!-- ============================================================== -->
+  <g id="ledsAndResistors" transform="translate(750, 475)" filter="url(#compShadow)">
+    <rect x="0" y="0" width="310" height="180" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="155" y="22" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">INDICADORES LUMINOSOS (LEDS)</text>
+
+    <!-- LED 1: ENTRADA (VERDE) -->
+    <g transform="translate(50, 35)">
+      <!-- Foco LED Verde -->
+      <path d="M 15 30 A 15 15 0 0 1 45 30 L 47 42 L 13 42 Z" fill="url(#ledGreen)" stroke="#15803d" stroke-width="1.5" />
+      <rect x="11" y="42" width="38" height="4" rx="1" fill="#15803d" />
+      <text x="30" y="58" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">ENTRADA (D8)</text>
+
+      <!-- Resistencia 220 Ohm (Rojo-Rojo-Marrón-Oro) -->
+      <g transform="translate(0, 64)">
+        <line x1="20" y1="0" x2="20" y2="8" stroke="#64748b" stroke-width="2" />
+        <rect x="12" y="8" width="16" height="28" rx="3" fill="url(#resistorBody)" stroke="#d97706" stroke-width="1" />
+        <rect x="12" y="12" width="16" height="3" fill="#dc2626" />
+        <rect x="12" y="17" width="16" height="3" fill="#dc2626" />
+        <rect x="12" y="22" width="16" height="3" fill="#92400e" />
+        <rect x="12" y="27" width="16" height="3" fill="#eab308" />
+        <line x1="20" y1="36" x2="20" y2="50" stroke="#64748b" stroke-width="2" />
+        <text x="34" y="24" font-size="9" font-weight="700" fill="#64748b">220 Ω</text>
+        <!-- Terminal Ánodo (Global: 750 + 50 + 20 = 820, Y: 475 + 35 + 64 + 50 = 624) -->
+        <circle id="pad_led1_anode" cx="20" cy="50" r="4.5" fill="#cbd5e1" stroke="#000000" />
+      </g>
+      <!-- Terminal Cátodo GND (Global: 750 + 50 + 40 = 840, Y: 475 + 35 + 114 = 624) -->
+      <line x1="40" y1="46" x2="40" y2="114" stroke="#64748b" stroke-width="2" />
+      <circle id="pad_led1_gnd" cx="40" cy="114" r="4.5" fill="#cbd5e1" stroke="#000000" />
+      <text x="40" y="128" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">GND</text>
+    </g>
+
+    <!-- LED 2: SALIDA (AZUL) -->
+    <g transform="translate(190, 35)">
+      <!-- Foco LED Azul -->
+      <path d="M 15 30 A 15 15 0 0 1 45 30 L 47 42 L 13 42 Z" fill="url(#ledBlue)" stroke="#1d4ed8" stroke-width="1.5" />
+      <rect x="11" y="42" width="38" height="4" rx="1" fill="#1d4ed8" />
+      <text x="30" y="58" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">SALIDA (D9)</text>
+
+      <!-- Resistencia 220 Ohm -->
+      <g transform="translate(0, 64)">
+        <line x1="20" y1="0" x2="20" y2="8" stroke="#64748b" stroke-width="2" />
+        <rect x="12" y="8" width="16" height="28" rx="3" fill="url(#resistorBody)" stroke="#d97706" stroke-width="1" />
+        <rect x="12" y="12" width="16" height="3" fill="#dc2626" />
+        <rect x="12" y="17" width="16" height="3" fill="#dc2626" />
+        <rect x="12" y="22" width="16" height="3" fill="#92400e" />
+        <rect x="12" y="27" width="16" height="3" fill="#eab308" />
+        <line x1="20" y1="36" x2="20" y2="50" stroke="#64748b" stroke-width="2" />
+        <text x="34" y="24" font-size="9" font-weight="700" fill="#64748b">220 Ω</text>
+        <!-- Terminal Ánodo (Global: 750 + 190 + 20 = 960, Y = 624) -->
+        <circle id="pad_led2_anode" cx="20" cy="50" r="4.5" fill="#cbd5e1" stroke="#000000" />
+      </g>
+      <!-- Terminal Cátodo GND (Global: 750 + 190 + 40 = 980, Y = 624) -->
+      <line x1="40" y1="46" x2="40" y2="114" stroke="#64748b" stroke-width="2" />
+      <circle id="pad_led2_gnd" cx="40" cy="114" r="4.5" fill="#cbd5e1" stroke="#000000" />
+      <text x="40" y="128" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">GND</text>
+    </g>
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 5. CABLES DUPONT CURVADOS (CONEXIÓN EXACTA A LOS HUECOS D2-D9) -->
+  <!-- ============================================================== -->
+  <g id="wires" filter="url(#wireShadow)">
+
+    <!-- ==================== CABLES SENSOR 1: ENTRADA ==================== -->
+    <!-- Cable Cyan: ECHO Entrada (Shield D2 S: [326, 270] -> Sensor 1 ECHO: [919, 213]) -->
+    <path data-group="sensor1" d="M 326 270 C 440 230, 750 140, 919 213" fill="none" stroke="#06b6d4" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Amarillo: TRIG Entrada (Shield D3 S: [326, 296] -> Sensor 1 TRIG: [891, 213]) -->
+    <path data-group="sensor1" d="M 326 296 C 450 250, 720 150, 891 213" fill="none" stroke="#eab308" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Rojo: 5V VCC (Shield D3 V: [352, 296] -> Sensor 1 VCC: [863, 213]) -->
+    <path data-group="sensor1" d="M 352 296 C 470 260, 690 160, 863 213" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Negro: GND Tierra (Shield D3 G: [378, 296] -> Sensor 1 GND: [947, 213]) -->
+    <path data-group="sensor1" d="M 378 296 C 500 270, 760 170, 947 213" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- ==================== CABLES SENSOR 2: SALIDA ==================== -->
+    <!-- Cable Azul: ECHO Salida (Shield D4 S: [326, 322] -> Sensor 2 ECHO: [919, 413]) -->
+    <path data-group="sensor2" d="M 326 322 C 450 330, 750 360, 919 413" fill="none" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Naranja: TRIG Salida (Shield D5 S: [326, 348] -> Sensor 2 TRIG: [891, 413]) -->
+    <path data-group="sensor2" d="M 326 348 C 460 350, 720 370, 891 413" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Rojo: 5V VCC (Shield D5 V: [352, 348] -> Sensor 2 VCC: [863, 413]) -->
+    <path data-group="sensor2" d="M 352 348 C 480 360, 690 380, 863 413" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- Cable Negro: GND Tierra (Shield D5 G: [378, 348] -> Sensor 2 GND: [947, 413]) -->
+    <path data-group="sensor2" d="M 378 348 C 500 370, 760 390, 947 413" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" />
+
+    <!-- ==================== CABLES LEDS INDICADORES ==================== -->
+    <!-- Cable Verde: Señal LED Entrada (Shield D8 S: [326, 426] -> Ánodo LED 1: [820, 624]) -->
+    <path data-group="leds" d="M 326 426 C 460 450, 650 560, 820 624" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Cable Negro: Tierra LED Entrada (Shield D8 G: [378, 426] -> Cátodo LED 1: [840, 624]) -->
+    <path data-group="leds" d="M 378 426 C 490 470, 670 590, 840 624" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Cable Morado: Señal LED Salida (Shield D9 S: [326, 452] -> Ánodo LED 2: [960, 624]) -->
+    <path data-group="leds" d="M 326 452 C 480 480, 760 560, 960 624" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Cable Negro: Tierra LED Salida (Shield D9 G: [378, 452] -> Cátodo LED 2: [980, 624]) -->
+    <path data-group="leds" d="M 378 452 C 510 500, 780 600, 980 624" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+
+    <!-- ==================== TERMINALES PLÁSTICOS DUPONT ==================== -->
+    <!-- EN EL SHIELD DE EXPANSIÓN (Pines amarillos exactos D2, D3, D4, D5, D8, D9) -->
+    <!-- D2 S (Cyan) -->
+    <rect x="321" y="262" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- D3 S, V, G (Amarillo, Rojo, Negro) -->
+    <rect x="321" y="288" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="347" y="288" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="373" y="288" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- D4 S (Azul) -->
+    <rect x="321" y="314" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- D5 S, V, G (Naranja, Rojo, Negro) -->
+    <rect x="321" y="340" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="347" y="340" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="373" y="340" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- D8 S, G (Verde, Negro) -->
+    <rect x="321" y="418" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="373" y="418" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- D9 S, G (Morado, Negro) -->
+    <rect x="321" y="444" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="373" y="444" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- EN EL SENSOR 1 (HC-SR04 Entrada) -->
+    <rect x="858" y="205" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="886" y="205" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="914" y="205" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="942" y="205" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- EN EL SENSOR 2 (HC-SR04 Salida) -->
+    <rect x="858" y="405" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="886" y="405" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="914" y="405" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="942" y="405" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+
+    <!-- EN LOS LEDS -->
+    <rect x="815" y="616" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="835" y="616" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="955" y="616" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+    <rect x="975" y="616" width="10" height="16" rx="2" fill="#0f172a" stroke="#64748b" />
+  </g>
+
+  <!-- ============================================================== -->
+  <!-- 6. LEYENDA TÉCNICA INFERIOR                                    -->
+  <!-- ============================================================== -->
+  <g transform="translate(60, 645)">
+    <rect x="0" y="0" width="620" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="16" y="22" font-size="11" font-weight="700" fill="#0f172a">CÓDIGO DE COLORES DE CABLEADO (DUPONT):</text>
+    
+    <!-- Muestra Rojo -->
+    <rect x="16" y="34" width="12" height="12" rx="2" fill="#ef4444" />
+    <text x="34" y="44" font-size="11" font-weight="600" fill="#334155">+5V VCC</text>
+
+    <!-- Muestra Negro -->
+    <rect x="105" y="34" width="12" height="12" rx="2" fill="#1e293b" />
+    <text x="123" y="44" font-size="11" font-weight="600" fill="#334155">GND Tierra</text>
+
+    <!-- Muestra Amarillo -->
+    <rect x="205" y="34" width="12" height="12" rx="2" fill="#eab308" />
+    <text x="223" y="44" font-size="11" font-weight="600" fill="#334155">TRIG (D3 / D5)</text>
+
+    <!-- Muestra Cyan / Azul -->
+    <rect x="330" y="34" width="12" height="12" rx="2" fill="#06b6d4" />
+    <text x="348" y="44" font-size="11" font-weight="600" fill="#334155">ECHO (D2 / D4)</text>
+
+    <!-- Muestra Verde / Morado -->
+    <rect x="465" y="34" width="12" height="12" rx="2" fill="#22c55e" />
+    <text x="483" y="44" font-size="11" font-weight="600" fill="#334155">LEDs (D8 / D9)</text>
+  </g>
+</svg>

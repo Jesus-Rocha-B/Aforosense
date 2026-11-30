@@ -1,0 +1,10 @@
+{
+  "secreto": "53677b71e532eea4d416eb6bf1b72b624c7e7d303ceeecf835e2f89c3768cbeb",
+  "usuarios": [
+    {
+      "correo": "tiendachabela@aforosense.com",
+      "sal": "74458c905f65f40fd4c32c46ee3c17de",
+      "hash": "ae89cf44b0b183a27c4ebbfc0ad29a933f79f92c452d77e9a4f92916ca18d710"
+    }
+  ]
+}
